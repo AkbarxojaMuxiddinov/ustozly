@@ -6,3 +6,6 @@ __pycache__/
 staticfiles/
 .vercel/
 .env*.local
+
+.vercel
+.env*
