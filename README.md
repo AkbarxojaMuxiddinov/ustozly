@@ -1,5 +1,7 @@
 # Ustozly
 
+**Live demo:** https://ustozly-teal.vercel.app (press "Demoni sinab ko'rish", no sign-up needed)
+
 A web app for tutors and small learning centers: groups, attendance, homework, monthly payments and AI-written weekly reports for parents.
 
 `Django` · `Django REST Framework` · `JWT` · `Google Gemini` · `Vanilla JS`
