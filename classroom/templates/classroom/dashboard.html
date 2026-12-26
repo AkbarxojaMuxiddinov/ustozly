@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0e18">
+  <meta name="description" content="Repetitorlar va o'quv markaz ustozlari uchun davomat, to'lov va ota-onalarga hisobot">
+  <title>Ustozly</title>
+  <script>if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light")</script>
+  <link rel="icon" href="{% static 'classroom/icon.svg' %}">
+  <link rel="preload" href="{% static 'classroom/fonts/inter.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'classroom/style.css' %}">
+</head>
+<body>
+  <div id="guest" hidden>
+    <header class="topbar guest-bar">
+      <a href="#/" class="brand"><img src="{% static 'classroom/icon.svg' %}" alt="" width="36" height="36"><span>Ustozly</span></a>
+      <div class="bar-end">
+        <div class="controls" data-controls></div>
+        <a class="button plain" id="barLogin" href="#/kirish" data-t="signIn"></a>
+        <a class="button" id="barRegister" href="#/royxat" data-t="signUp"></a>
+      </div>
+    </header>
+
+    <main id="landing" class="landing">
+      <section class="hero">
+        <div class="hero-text">
+          <h1><span data-t="heroTitle"></span> <span class="accent" data-t="heroAccent"></span></h1>
+          <p class="lead" data-t="heroText"></p>
+          <div class="hero-actions">
+            <button class="button big" type="button" data-action="start-demo" data-t="tryDemo"></button>
+            <a class="button plain big" href="#/royxat" data-t="signUp"></a>
+            <button class="text-button" type="button" id="toTour" data-t="howItWorks"></button>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <i class="ball ball-violet"></i>
+          <i class="ball ball-mint"></i>
+          <div class="hero-bot" data-bot></div>
+          <div id="demoRoom"></div>
+          <p class="demo-hint" data-t="demoHint"></p>
+        </div>
+      </section>
+
+      <section class="tour" id="tour">
+        <h2 class="big-title" data-t="tourTitle"></h2>
+        <p class="lead" data-t="tourText"></p>
+        <div id="tourTabs"></div>
+        <div id="tourStage" class="tour-stage glass"></div>
+      </section>
+
+      <section class="closing">
+        <div>
+          <h2 class="big-title" data-t="closingTitle"></h2>
+          <p class="lead" data-t="closingText"></p>
+        </div>
+        <div class="hero-actions">
+          <button class="button plain big" type="button" data-action="start-demo" data-t="tryDemo"></button>
+          <a class="button big" href="#/royxat" data-t="signUp"></a>
+        </div>
+      </section>
+    </main>
+
+    <main id="auth" class="auth" hidden>
+      <div id="authBot" class="auth-bot" data-bot></div>
+      <div id="authBox" class="auth-card glass"></div>
+    </main>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <a href="#/" class="brand"><img src="{% static 'classroom/icon.svg' %}" alt="" width="36" height="36"><span>Ustozly</span></a>
+      <nav class="menu" data-t-label="menu">
+        <a href="#/" data-tab="today">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+          <span data-t="today"></span>
+        </a>
+        <a href="#/guruhlar" data-tab="groups">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="5" rx="1.5"/><rect x="14" y="5" width="7" height="5" rx="1.5"/><rect x="3" y="14" width="7" height="5" rx="1.5"/><rect x="14" y="14" width="7" height="5" rx="1.5"/></svg>
+          <span data-t="groups"></span>
+        </a>
+        <a href="#/tolovlar" data-tab="payments">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span data-t="payments"></span>
+        </a>
+      </nav>
+      <div class="bar-end">
+        <div class="controls" data-controls></div>
+        <button class="round" id="logout" data-t-label="signOut">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h7M10 12h10M17 8.500l3.500 3.500-3.500 3.500"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="demoBar" class="demo-bar glass" hidden>
+      <span data-t="demoBanner"></span>
+      <button class="button" data-action="leave-demo" data-t="demoSignUp"></button>
+    </div>
+    <main id="screen" class="screen" tabindex="-1"></main>
+  </div>
+
+  <dialog id="sheet" class="sheet"></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="{% static 'classroom/app.js' %}"></script>
+</body>
+</html>
