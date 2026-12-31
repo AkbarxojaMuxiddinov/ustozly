@@ -29,3 +29,7 @@ python manage.py runserver
 ```
 
 Put your `GEMINI_API_KEY` in `.env`. API docs: `/api/docs/`.
+
+## Tests
+
+Run `python manage.py test classroom`. The tests cover first-month pricing, payments and debt that cannot go below zero.
